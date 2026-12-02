@@ -1,7 +1,7 @@
 queue_rules:
   - name: duplicated default from merge PRs labeled ready-to-merge
     queue_conditions:
-      - status-success=Finish Test
+      - check-success=Finish Test
       - label=ready-to-merge
     merge_conditions:
       # Conditions to get out of the queue (= merged)
@@ -40,6 +40,6 @@ pull_request_rules:
 priority_rules:
   - name: priority for queue `duplicated default from merge PRs labeled ready-to-merge`
     conditions:
-      - status-success=Finish Test
+      - check-success=Finish Test
       - label=ready-to-merge
     priority: 2250
